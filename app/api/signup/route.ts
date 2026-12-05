@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
-import { MongoServerError } from "mongodb";
+import { MongoServerError, type WithId } from "mongodb";
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
 import { event } from "@/lib/event";
-import { getSignupsCollection } from "@/lib/mongodb";
+import { getSignupsCollection, type SignupDocument } from "@/lib/mongodb";
 
 export const runtime = "nodejs";
 
@@ -88,7 +88,7 @@ export async function POST(request: NextRequest) {
       updatedAt: now
     };
 
-    let previousSignup: Awaited<ReturnType<typeof signups.findOne>> = null;
+    let previousSignup: WithId<SignupDocument> | null = null;
     try {
       previousSignup = await signups.findOneAndUpdate(
         filter,
