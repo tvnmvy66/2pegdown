@@ -2,6 +2,9 @@
 
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { event, eventConfig } from "@/lib/event";
+import { houseRulesAfterReveal, websiteHouseGuidelines } from "@/lib/guidelines";
+import DressCodePoll from "@/components/dress-code-poll";
+import HeroSnow from "@/components/hero-snow";
 import {
   AboutWordmark,
   DetailCardArt,
@@ -61,7 +64,7 @@ const faqs = [
     answer: "Yep. 18+ only. Bring a valid photo ID—we’ll check it at the door."
   },
   {
-    question: "What does ₹699 get me?",
+    question: `What does ₹${event.price} get me?`,
     answer:
       "Your entry to the 2pegdown night on 19 December. Any additional inclusions will be confirmed by the team before payment."
   },
@@ -76,7 +79,7 @@ const faqs = [
   },
   {
     question: "Can I get a refund?",
-    answer: "No. The ₹699 entry is non-refundable, so please be sure before you pay."
+    answer: `No. The ₹${event.price} entry is non-refundable, so please be sure before you pay.`
   },
   {
     question: "Where and when is the exact venue revealed?",
@@ -171,7 +174,7 @@ export default function LandingPage() {
       }
     }
     if (name === "consent" && !current.consent) {
-      return "Please confirm the age, photo ID and WhatsApp consent to continue.";
+      return "Please confirm you are 18+, have a valid photo ID, and agree to the House Guidelines and Policy.";
     }
     return undefined;
   }
@@ -223,19 +226,19 @@ export default function LandingPage() {
     }
   }
 
-  const shareMessage = `I'm on the 2pegdown list for Sat 19 Dec in Malad. ₹699 entry, 18+. Join my crew: ${shareUrl}`;
+  const shareMessage = `I'm on the 2pegdown list for Sat 19 Dec in Malad. ₹${event.price} entry, 18+. Join my crew: ${shareUrl}`;
 
   return (
     <main>
       {/* Top Black Ticker */}
       <div
         className="ticker"
-        aria-label="Saturday 19 December, Malad Mumbai, 699 rupees, 18 plus, spot drops 14 December"
+        aria-label={`Saturday 19 December, Malad Mumbai, ${event.price} rupees, 18 plus, spot drops 14 December`}
       >
         <div className="ticker-track">
           {Array.from({ length: 4 }).map((_, index) => (
             <span className="ticker-copy" key={index} aria-hidden={index > 0}>
-              SAT 19 DEC <b>✳</b> MALAD, MUMBAI <b>✳</b> ₹699 ENTRY <b>✳</b> 18+ ONLY <b>✳</b> THE SPOT DROPS{" "}
+              SAT 19 DEC <b>✳</b> MALAD, MUMBAI <b>✳</b> ₹{event.price} ENTRY <b>✳</b> 18+ ONLY <b>✳</b> THE SPOT DROPS{" "}
               <u>MON 14 DEC</u> <b>✳</b> COUNT ME IN <b>✳</b>
             </span>
           ))}
@@ -252,6 +255,7 @@ export default function LandingPage() {
           <a href="#details">THE NIGHT</a>
           <a href="#signup">GET ON THE LIST</a>
           <a href="#vibe">THE VIBE</a>
+          <a href="#poll">DRESS POLL</a>
           <a href="#how">HOW IT WORKS</a>
           <a href="#faq">FAQ</a>
         </nav>
@@ -263,8 +267,9 @@ export default function LandingPage() {
       {/* Band 1: Lilac Torn-Paper Hero */}
       <section className="hero" id="top">
         <div className="hero-texture" aria-hidden="true" />
+        <HeroSnow />
         <div className="hero-inner">
-          <div className="hero-content">
+          <div className="hero-top-group">
             <SmileyPair className="smiley-pair" />
             <div className="hero-tape">OUT OF OFFICE · INTO THE NIGHT</div>
 
@@ -280,29 +285,31 @@ export default function LandingPage() {
                 MALAD, MUMBAI. <span>DROPS MON 14 DEC — 5 NIGHTS BEFORE.</span>
               </p>
             </div>
+          </div>
 
-            <div className="hero-actions-row">
-              <a className="button button-cyan hero-cta" href="#signup">
-                I’M IN <Arrow />
-              </a>
-              <div className="hero-bottom-copy">
-                <span>SAT 19 DEC · 8 PM–2 AM</span>
-                <span>₹699 ENTRY · NO REFUNDS</span>
-                <span>18+ · PHOTO ID</span>
-              </div>
+          <div className="hero-actions-row">
+            <a className="button button-cyan hero-cta" href="#signup">
+              I’M IN <Arrow />
+            </a>
+            <div className="hero-bottom-copy">
+              <span>SAT 19 DEC · 8 PM–2 AM</span>
+              <span>₹{event.price} ENTRY · NO REFUNDS</span>
+              <span>18+ · PHOTO ID</span>
             </div>
           </div>
 
-          <div
-            className="event-sticker"
-            aria-label={`${event.dateLabel}, ${event.timeLabel}, ${event.area}, entry ${event.price} rupees`}
-          >
-            <span className="sticker-top">2PEGDOWN · MALAD</span>
-            <strong>{event.dateLabel}</strong>
-            <span>{event.timeLabel}</span>
-            <b>₹{event.price}</b>
-            <small>18+ · EVERYONE WELCOME</small>
-            <small className="sticker-reveal">SPOT DROPS {event.venueRevealShort}</small>
+          <div className="hero-sticker-slot">
+            <div
+              className="event-sticker"
+              aria-label={`${event.dateLabel}, ${event.timeLabel}, ${event.area}, entry ${event.price} rupees`}
+            >
+              <span className="sticker-top">2PEGDOWN · MALAD</span>
+              <strong>{event.dateLabel}</strong>
+              <span>{event.timeLabel}</span>
+              <b>₹{event.price}</b>
+              <small>18+ · EVERYONE WELCOME</small>
+              <small className="sticker-reveal">SPOT DROPS {event.venueRevealShort}</small>
+            </div>
           </div>
         </div>
         <div className="hero-torn-bottom" aria-hidden="true" />
@@ -320,7 +327,7 @@ export default function LandingPage() {
               <p>
                 <strong>2pegdown</strong> is taking over a secret spot in Malad, Mumbai on{" "}
                 <strong>Saturday, 19 December 2026</strong> from <strong>8 PM to 2 AM</strong>. Entry is{" "}
-                <strong>₹699 per person</strong> (non-refundable), strictly <strong>18+</strong> with valid photo ID at
+                <strong>₹{event.price} per person</strong> (non-refundable), strictly <strong>18+</strong> with valid photo ID at
                 the door.
               </p>
               <p>
@@ -619,8 +626,9 @@ export default function LandingPage() {
                       required
                     />
                     <span>
-                      I’m 18 or over, will carry a valid photo ID, and agree to be contacted on WhatsApp about this
-                      event. <a href="/privacy">Privacy notice</a>. <b>*</b>
+                      I’m 18 or over, will carry a valid photo ID, agree to the{" "}
+                      <a href="#guidelines">House Guidelines</a> &amp; <a href="/policy">House Policy</a>, and consent
+                      to WhatsApp contact about this event. <b>*</b>
                     </span>
                   </label>
                   {fieldErrors.consent && <em className="field-error">{fieldErrors.consent}</em>}
@@ -719,6 +727,9 @@ export default function LandingPage() {
             </div>
           </div>
 
+          {/* Dress Code Poll */}
+          <DressCodePoll />
+
           {/* How It Works (NEWS-style block with big background 19 DEC watermark) */}
           <div className="how-block" id="how">
             <div className="watermark-19dec" aria-hidden="true">
@@ -804,6 +815,51 @@ export default function LandingPage() {
               </details>
             ))}
           </div>
+
+          <div className="guidelines-panel" id="guidelines" aria-labelledby="guidelines-heading">
+            <div className="guidelines-head">
+              <div>
+                <span className="tape-badge">READ BEFORE YOU SIGN UP</span>
+                <h3 id="guidelines-heading">HOUSE GUIDELINES &amp; RULES</h3>
+                <p>Every guest agrees to these before submitting the RSVP form.</p>
+              </div>
+              <a className="button button-outline guidelines-policy-link" href="/policy">
+                FULL POLICY PAGE ↗
+              </a>
+            </div>
+
+            <div className="guidelines-columns">
+              <div className="guidelines-group">
+                <div className="guidelines-group-label">WEBSITE HOUSE GUIDELINES</div>
+                <div className="guidelines-list">
+                  {websiteHouseGuidelines.map((rule) => (
+                    <article className="guideline-item" key={rule.title}>
+                      <span>{rule.number}</span>
+                      <div>
+                        <h4>{rule.title}</h4>
+                        <p>{rule.body}</p>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </div>
+
+              <div className="guidelines-group">
+                <div className="guidelines-group-label">HOUSE RULES (AFTER LOCATION REVEAL)</div>
+                <div className="guidelines-list">
+                  {houseRulesAfterReveal.map((rule) => (
+                    <article className="guideline-item" key={rule.title}>
+                      <span>{rule.number}</span>
+                      <div>
+                        <h4>{rule.title}</h4>
+                        <p>{rule.body}</p>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -821,7 +877,7 @@ export default function LandingPage() {
           </div>
           <div>
             <h4>ENTRY &amp; ELIGIBILITY</h4>
-            <p>₹699 PER PERSON · NON-REFUNDABLE · 18+ ONLY · VALID PHOTO ID REQUIRED AT THE DOOR</p>
+            <p>₹{event.price} PER PERSON · NON-REFUNDABLE · 18+ ONLY · VALID PHOTO ID REQUIRED AT THE DOOR</p>
           </div>
         </div>
       </section>
@@ -860,6 +916,7 @@ export default function LandingPage() {
               ) : (
                 <span>WHATSAPP LINK SOON</span>
               )}
+              <a href="/policy">HOUSE POLICY</a>
               <a href="/privacy">PRIVACY</a>
             </div>
           </div>
