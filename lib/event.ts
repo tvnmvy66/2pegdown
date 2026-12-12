@@ -8,13 +8,13 @@ export const event = {
   endDateTime: "2026-12-20T02:00:00+05:30",
   area: "MALAD",
   city: "Mumbai",
-  price: 699,
+  price: 999,
   ageLimit: 18,
   venueLabel: "Location stays secret until the reveal",
   venueRevealLabel: "5 nights before (Mon 14 Dec)",
   venueRevealShort: "14 DEC",
   venueRevealAudience: "confirmed guests in the 2pegdown hood",
-  entryNote: "₹699 per person · non-refundable"
+  entryNote: "₹999 per person · non-refundable"
 } as const;
 
 export const eventConfig = {

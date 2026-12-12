@@ -80,6 +80,7 @@ export async function POST(request: NextRequest) {
       source: values.source || null,
       email: values.email || null,
       consentContact: values.consent,
+      agreedHouseGuidelines: values.consent,
       futureEvents: values.futureEvents,
       utmSource: values.utmSource || null,
       utmMedium: values.utmMedium || null,

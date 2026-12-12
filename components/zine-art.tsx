@@ -1,4 +1,5 @@
 import React from "react";
+import { event } from "@/lib/event";
 
 export function SmileyPair({ className = "" }: { className?: string }) {
   return (
@@ -243,6 +244,42 @@ export function FaqWordmark({ className = "" }: { className?: string }) {
   );
 }
 
+export function PollWordmark({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 480 120"
+      role="img"
+      aria-label="Fit Poll"
+    >
+      <g fill="#FFFEFA">
+        {/* F */}
+        <path d="M8 14 H68 V34 H32 V52 H60 V72 H32 V106 H8 Z" />
+        {/* I */}
+        <path d="M78 14 H120 V32 H109 V88 H120 V106 H78 V88 H89 V32 H78 Z" />
+        {/* T */}
+        <path d="M130 14 H190 V34 H172 V106 H148 V34 H130 Z" />
+
+        {/* P */}
+        <path
+          fillRule="evenodd"
+          d="M224 14 H268 C286 14 296 26 294 46 C292 66 280 76 260 76 H246 V106 H224 Z M246 34 V56 H262 C270 56 274 52 274 45 C274 38 270 34 262 34 Z"
+        />
+        {/* O */}
+        <path
+          fillRule="evenodd"
+          d="M332 12 C356 12 368 28 368 60 C368 92 356 108 332 108 C308 108 296 92 296 60 C296 28 308 12 332 12 Z M332 32 C321 32 316 42 316 60 C316 78 321 88 332 88 C343 88 348 78 348 60 C348 42 343 32 332 32 Z"
+        />
+        {/* L */}
+        <path d="M378 14 H400 V86 H420 V106 H378 Z" />
+        {/* L */}
+        <path d="M428 14 H450 V86 H470 V106 H428 Z" />
+      </g>
+      <polygon points="205,74 211,86 223,82 214,92 221,104 209,97 201,108 202,94 191,92 202,86" fill="#9FF5F0" />
+    </svg>
+  );
+}
+
 export function FooterCroppedWordmark({ className = "" }: { className?: string }) {
   return (
     <svg
@@ -356,7 +393,7 @@ export function DetailCardArt({ variant }: { variant: "when" | "time" | "where" 
         fontSize="44"
         fontFamily="Arial Black, sans-serif"
       >
-        ₹699
+        ₹{event.price}
       </text>
       <rect x="62" y="144" width="96" height="24" fill="#0A0A0A" />
       <text
